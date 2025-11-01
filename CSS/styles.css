@@ -1,0 +1,302 @@
+:root{
+    --bg-dark-1: #071832; /* main dark blue */
+    --bg-dark-2: #0b2746; /* subtle gradient */
+    --gold: #d4af37;
+    --gold-light: #f0d38a;
+    --text-light: #f5f5f7;
+    --max-width: 1100px;
+}
+
+*{box-sizing:border-box;}
+html,body{height:100%;margin:0;font-family: "Segoe UI", Roboto, Arial, sans-serif;background:linear-gradient(180deg,var(--bg-dark-1),var(--bg-dark-2));color:var(--text-light);}
+
+/* layout container */
+.PAGE-MARGIN{
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding:0 24px;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1; /* above ::before image (0), below content (2+) */
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(7,24,50,0.00) 0%,
+      rgba(7,24,50,0.06) 50%,
+      rgba(212,175,55,0.02) 78%,
+      rgba(212,175,55,0.10) 94%
+    );
+}
+
+/* image on the left that fades into the middle */
+header::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 55%;
+    height: 100%;
+    z-index: 0; /* behind the gradient overlay */
+    background-image: url("/Images/Header Vidente.jpg");
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+    /* optional fine-tuning of vertical/horizontal position */
+    background-position-y: -9vh;
+    background-position-x: -7vh;
+
+
+
+
+    /* fade to transparent toward the right so image blends into the middle */
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 75%);
+    mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 75%);
+    pointer-events: none;
+}
+
+
+
+header{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    padding:12px 0 8px;
+    text-align:center;
+    background-image: none;
+
+    /* full-bleed */
+    position:relative; /* keep pseudo-elements positioned relative to header */
+    left:50%;
+    right:50%;
+    margin-left:-50vw;
+    margin-right:-50vw;
+    width:100vw;
+    box-sizing:border-box;
+    padding-left:24px;
+    padding-right:24px;
+
+    /* DO NOT set a non-auto z-index here; keep header stacking context default so pseudo-elements layer correctly */
+    z-index: auto;
+    overflow: hidden;
+}
+
+
+@media (max-width:1024px) and (min-width:641px) {
+  header::before{
+    /* image takes a bit more horizontal room on tablets but still fades to the middle */
+    width: 60%;
+    /* keep proportional offsets using vh/vw but clamped to sane values */
+    background-position-x: clamp(-10vh, calc(-6.5vh - 0.35vw), -2vh);
+    background-position-y: clamp(-14vh, calc(-8.5vh - 0.45vw), -3vh);
+    background-size: cover;
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 72%);
+    mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 72%);
+  }
+}
+
+/* phone — most common smartphones: keep gradient paired with image and adjust sizes so they remain proportional */
+@media (max-width:640px) {
+  header::before{
+    width: 100%;
+    left: 0;
+    top: 0;
+    /* gradient + image layers: make image larger so subject stays visible, keep gradient aligned */
+    background-size: cover, 140%;
+    background-position: left center, left center;
+    background-position-x: -30vh;
+    /* gentler fade on small screens so content remains readable */
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 60%);
+    mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 60%);
+  }
+
+  /* make header spacing and typography fit phones */
+  header{ padding-top:18px; padding-bottom:18px; }
+  .Header-name{ font-size:1.6rem; }
+  .Header-about{ font-size:0.95rem; }
+  #Header-Menu nav a{ padding:12px 14px; font-size:0.98rem; }
+}
+
+/* ensure header text and nav sit above the gradient overlay */
+.Header-name,
+.Header-about,
+#Header-Menu {
+    position: relative;
+    z-index: 2;
+}
+
+.Header-name{
+    margin:0;
+    color:var(--gold);
+    font-size:2.2rem;
+    letter-spacing:1px;
+    text-shadow:0 3px 12px rgba(0,0,0,0.6);
+}
+.Header-about{
+    margin:0;
+    color:var(--gold-light);
+    font-weight:400;
+}
+
+/* navigation - centre and horizontal, responsive */
+/* "numencalurte should follow the parent fitsr then others" interpreted as keep first menu item ordered first on wrapping/responsive layouts */
+#Header-Menu nav ul{
+    list-style:none;
+    margin:8px 0 0;
+    padding:0;
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+#Header-Menu nav li:first-child{
+    order:-1; /* ensure parent/first stays first when wrapping */
+}
+
+#Header-Menu nav a{
+    display:inline-block;
+    color:var(--gold-light);
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:10px;
+    transition:all .18s ease;
+    background:rgba(212,175,55,0.04);
+    font-weight:600;
+}
+#Header-Menu nav a:hover, #Header-Menu nav a:focus{
+    background:rgba(212,175,55,0.12);
+    color:#fff;
+    transform:translateY(-2px);
+    box-shadow:0 6px 18px rgba(0,0,0,0.45);
+}
+
+/* main content styling */
+main{
+    padding:28px 8px;
+    text-align:center;
+}
+main h1{margin-top:0;color:var(--gold-light);}
+main p{max-width:780px;margin:10px auto;color:rgba(245,245,247,0.87);line-height:1.6;}
+
+/* footer matches dark blue background */
+/* footer matches dark blue background */
+footer{
+    margin-top:30px;
+    background:linear-gradient(180deg,var(--bg-dark-2),var(--bg-dark-1));
+    color:var(--gold-light);
+    text-align:center;
+    padding:14px 8px;
+    border-top:1px solid rgba(255,255,255,0.03);
+
+    /* make footer full-bleed like header */
+    position:relative;
+    left:50%;
+    right:50%;
+    margin-left:-50vw;
+    margin-right:-50vw;
+    width:100vw;
+    box-sizing:border-box;
+    padding-left:24px;   /* keep same inner spacing as page */
+    padding-right:24px;
+    z-index:1;
+}
+
+/* Style the navigation menu */
+.topnav {
+  display: none;
+}
+
+/* small screens: stack menu, keep first on top */
+@media (max-width:640px){
+    header{padding:16px 8px;}
+    #Header-Menu nav ul{flex-direction:column;gap:8px;align-items:stretch;}
+    #Header-Menu nav a{width:100%;text-align:center;padding:12px 16px;}
+
+
+
+    /* show mobile nav container */
+  .topnav{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+  }
+
+  /* make the hamburger icon visible */
+  .topnav a.icon{
+    display:block;
+    float:right;
+    color:var(--gold-light);
+    font-size:1.3rem;
+    padding:8px 12px;
+    text-decoration:none;
+  }
+
+  /* hide desktop nav so only the hamburger is used on phones */
+  #Header-Menu{
+    display:none;
+  }
+
+  /* hidden links inside mobile menu — your JS toggle (myFunction) should add/remove "show" */
+  .topnav #myLinks{ display:none; width:100%; }
+  .topnav #myLinks.show{ display:block; }
+
+  /* mobile link styles (stacked) */
+  .topnav #myLinks a{
+    display:block;
+    padding:12px 16px;
+    color:var(--text-light);
+    text-decoration:none;
+    border-top:1px solid rgba(255,255,255,0.03);
+    background:transparent;
+  }
+
+  
+/* Style the navigation menu */
+.topnav {
+  overflow: hidden;
+  background-color: #333;
+  position: relative;
+}
+
+/* Hide the links inside the navigation menu (except for logo/home) */
+.topnav #myLinks {
+  display: none;
+}
+
+/* Style navigation menu links */
+.topnav a {
+  color: white;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 17px;
+  display: block;
+}
+
+/* Style the hamburger menu */
+.topnav a.icon {
+  background: black;
+  display: block;
+  position: relative;
+  right: 0;
+  top: 0;
+}
+
+/* Add a grey background color on mouse-over */
+.topnav a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+/* Style the active link (or home/logo) */
+.active {
+  background-color: #04AA6D;
+  color: white;
+}
+
+}
